@@ -10,7 +10,7 @@
 
 > PredictMem uses a training-free V-JEPA prediction-loss scorer to identify and discard redundant visual tokens in streaming video, reducing LLM prefill latency and KV-cache memory for Qwen3.5 without any fine-tuning.
 
-![Performance Comparison](assets/Performance_comparison.png)
+![StreamTeller uses prediction error to select visual tokens as a robot picks up a block.](docs/assets/streamteller-teaser.png)
 
 ## Highlights
 
