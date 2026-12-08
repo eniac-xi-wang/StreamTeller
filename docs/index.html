@@ -11,7 +11,7 @@
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://eniac-xi-wang.github.io/StreamTeller/assets/streamteller-teaser.png">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <script defer src="gallery.js"></script>
 </head>
 <body id="top">
@@ -58,38 +58,38 @@
       <div class="wrap">
         <div class="section-heading">
           <h2 id="gallery-heading">What gets kept?</h2>
-          <p>Compare the two lower panels. At each moment, StreamTeller and FluxMem keep exactly the same number of tokens. Bright patches are retained.</p>
+          <p>The previews show one frame per second. Compare the lower panels to see which patches each method keeps with the same token budget. Bright patches are retained.</p>
         </div>
         <div class="gallery">
           <figure class="player">
-            <video id="clip" src="assets/cases/stack.mp4" poster="assets/cases/stack-poster.webp" aria-label="Stacking blocks. Original, native StreamTeller, budget-matched StreamTeller, and FluxMem." controls playsinline muted loop preload="none"></video>
+            <video id="clip" src="assets/cases/stack.mp4?v=2" poster="assets/cases/stack-poster.webp?v=2" aria-label="Stacking blocks. Original, native StreamTeller, budget-matched StreamTeller, and FluxMem." controls playsinline muted loop preload="none"></video>
             <figcaption aria-live="polite"><strong id="clip-title">Stacking blocks</strong><span id="clip-note">Follow the gripper where it meets the red block.</span></figcaption>
           </figure>
           <div class="picker">
             <h3>Action clips</h3>
             <div class="choices" aria-label="Choose an action clip">
-              <a class="choice" href="assets/cases/stack.mp4" data-poster="assets/cases/stack-poster.webp" data-note="Follow the gripper where it meets the red block." data-source="https://huggingface.co/datasets/lerobot/svla_so100_stacking/blob/cbcdfe50e16ce6187feff9b0ecaa35a28a821201/videos/chunk-000/observation.images.top/episode_000000.mp4" aria-current="true">
+              <a class="choice" href="assets/cases/stack.mp4?v=2" data-poster="assets/cases/stack-poster.webp?v=2" data-note="Follow the gripper where it meets the red block." data-source="https://huggingface.co/datasets/lerobot/svla_so100_stacking/blob/cbcdfe50e16ce6187feff9b0ecaa35a28a821201/videos/chunk-000/observation.images.top/episode_000000.mp4" aria-current="true">
                 <img src="assets/cases/stack-thumb.webp" alt="" width="56" height="46" loading="lazy"><span>Stacking blocks</span>
               </a>
-              <a class="choice" href="assets/cases/wave.mp4" data-poster="assets/cases/wave-poster.webp" data-note="Look for the outline of the moving arms in the lower two panels." data-source="https://huggingface.co/datasets/dronefreak/KTH-Actions/blob/50f9efe0ddd37ccdb1b36add335e2072a7b06334/data/test/person02_handwaving_d1.mp4">
+              <a class="choice" href="assets/cases/wave.mp4?v=2" data-poster="assets/cases/wave-poster.webp?v=2" data-note="Look for the outline of the moving arms in the lower two panels." data-source="https://huggingface.co/datasets/dronefreak/KTH-Actions/blob/50f9efe0ddd37ccdb1b36add335e2072a7b06334/data/test/person02_handwaving_d1.mp4">
                 <img src="assets/cases/wave-thumb.webp" alt="" width="56" height="46" loading="lazy"><span>Waving both arms</span>
               </a>
-              <a class="choice" href="assets/cases/coffee.mp4" data-poster="assets/cases/coffee-poster.webp" data-note="Track the capsule as the gripper moves it into place." data-source="https://huggingface.co/datasets/lerobot/aloha_static_coffee/blob/7da22eb685a613a28bcc58aa0bf7d1094578234a/videos/chunk-000/observation.images.cam_high/episode_000000.mp4">
+              <a class="choice" href="assets/cases/coffee.mp4?v=2" data-poster="assets/cases/coffee-poster.webp?v=2" data-note="Track the capsule as the gripper moves it into place." data-source="https://huggingface.co/datasets/lerobot/aloha_static_coffee/blob/7da22eb685a613a28bcc58aa0bf7d1094578234a/videos/chunk-000/observation.images.cam_high/episode_000000.mp4">
                 <img src="assets/cases/coffee-thumb.webp" alt="" width="56" height="46" loading="lazy"><span>Loading a capsule</span>
               </a>
-              <a class="choice" href="assets/cases/archery.mp4" data-poster="assets/cases/archery-poster.webp" data-note="Follow the bow and the archer’s arms as they rise." data-source="https://dl.fbaipublicfiles.com/pytorchvideo/projects/archery.mp4">
+              <a class="choice" href="assets/cases/archery.mp4?v=2" data-poster="assets/cases/archery-poster.webp?v=2" data-note="Follow the bow and the archer’s arms as they rise." data-source="https://dl.fbaipublicfiles.com/pytorchvideo/projects/archery.mp4">
                 <img src="assets/cases/archery-thumb.webp" alt="" width="56" height="46" loading="lazy"><span>Raising a bow</span>
               </a>
-              <a class="choice" href="assets/cases/candy.mp4" data-poster="assets/cases/candy-poster.webp" data-note="Watch the patches around the wrapper as the grippers pull." data-source="https://huggingface.co/datasets/lerobot/aloha_static_candy/blob/7a19ab84a6b7f376d699c7f12c28535725fd0593/videos/chunk-000/observation.images.cam_high/episode_000000.mp4">
+              <a class="choice" href="assets/cases/candy.mp4?v=2" data-poster="assets/cases/candy-poster.webp?v=2" data-note="Watch the patches around the wrapper as the grippers pull." data-source="https://huggingface.co/datasets/lerobot/aloha_static_candy/blob/7a19ab84a6b7f376d699c7f12c28535725fd0593/videos/chunk-000/observation.images.cam_high/episode_000000.mp4">
                 <img src="assets/cases/candy-thumb.webp" alt="" width="56" height="46" loading="lazy"><span>Unwrapping candy</span>
               </a>
-              <a class="choice" href="assets/cases/dough.mp4" data-poster="assets/cases/dough-poster.webp" data-note="Follow the contact between the hands and the dough." data-source="https://huggingface.co/datasets/hf-internal-testing/fixtures_videos/blob/e975b1ee56569c79c512e86560b8dab6812d6739/Cooking_cake.mp4">
+              <a class="choice" href="assets/cases/dough.mp4?v=2" data-poster="assets/cases/dough-poster.webp?v=2" data-note="Follow the contact between the hands and the dough." data-source="https://huggingface.co/datasets/hf-internal-testing/fixtures_videos/blob/e975b1ee56569c79c512e86560b8dab6812d6739/Cooking_cake.mp4">
                 <img src="assets/cases/dough-thumb.webp" alt="" width="56" height="46" loading="lazy"><span>Kneading dough</span>
               </a>
-              <a class="choice" href="assets/cases/tennis.mp4" data-poster="assets/cases/tennis-poster.webp" data-note="Compare the selected regions through the racket swing." data-source="https://huggingface.co/datasets/hf-internal-testing/fixtures_videos/blob/e975b1ee56569c79c512e86560b8dab6812d6739/tennis.mp4">
+              <a class="choice" href="assets/cases/tennis.mp4?v=2" data-poster="assets/cases/tennis-poster.webp?v=2" data-note="Compare the selected regions through the racket swing." data-source="https://huggingface.co/datasets/hf-internal-testing/fixtures_videos/blob/e975b1ee56569c79c512e86560b8dab6812d6739/tennis.mp4">
                 <img src="assets/cases/tennis-thumb.webp" alt="" width="56" height="46" loading="lazy"><span>Tennis return</span>
               </a>
-              <a class="choice" href="assets/cases/paper.mp4" data-poster="assets/cases/paper-poster.webp" data-note="Watch where the grippers meet the moving paper." data-source="https://huggingface.co/datasets/lerobot/aloha_static_towel/blob/4eaa143593ad1547ec9a80b1d980d705b5315afe/videos/chunk-000/observation.images.cam_high/episode_000000.mp4">
+              <a class="choice" href="assets/cases/paper.mp4?v=2" data-poster="assets/cases/paper-poster.webp?v=2" data-note="Watch where the grippers meet the moving paper." data-source="https://huggingface.co/datasets/lerobot/aloha_static_towel/blob/4eaa143593ad1547ec9a80b1d980d705b5315afe/videos/chunk-000/observation.images.cam_high/episode_000000.mp4">
                 <img src="assets/cases/paper-thumb.webp" alt="" width="56" height="46" loading="lazy"><span>Pulling a towel</span>
               </a>
             </div>
