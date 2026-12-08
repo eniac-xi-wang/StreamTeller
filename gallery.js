@@ -21,6 +21,9 @@ for (const choice of choices) {
     player.setAttribute("aria-label", title + ". Original, native StreamTeller, budget-matched StreamTeller, and FluxMem.");
     player.poster = choice.dataset.poster;
     player.src = choice.href;
+    if (window.matchMedia("(max-width: 680px)").matches && player.getBoundingClientRect().top < 0) {
+      player.scrollIntoView({ block: "start" });
+    }
     started = true;
     if (!reducedMotion.matches) player.play().catch(() => {});
   });
