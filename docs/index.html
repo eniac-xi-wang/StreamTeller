@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fafbf8">
+  <title>StreamTeller · Prediction-Guided Visual Memory</title>
+  <meta name="description" content="How StreamTeller uses prediction error to select visual tokens from streaming video. Explore eight equal-budget comparisons with FluxMem.">
+  <meta property="og:title" content="StreamTeller · Prediction-Guided Visual Memory">
+  <meta property="og:description" content="See which visual tokens survive as a video becomes memory.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://eniac-xi-wang.github.io/StreamTeller/assets/streamteller-teaser.png">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="gallery.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap nav-row">
+      <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>StreamTeller</a>
+      <nav aria-label="Project navigation">
+        <a href="#method">Method</a>
+        <a href="#examples">Examples</a>
+        <a href="#results">Results</a>
+        <a class="repo" href="https://github.com/eniac-xi-wang/StreamTeller">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap intro" aria-labelledby="project-title">
+      <div>
+        <h1 id="project-title">Stream<span>Teller</span></h1>
+        <p class="subtitle">Prediction-Guided Visual Memory<br class="wide-break"> for Streaming Video Understanding</p>
+      </div>
+      <div class="intro-note">
+        <p>Which parts of a video should a model remember? StreamTeller keeps patches that are hard to predict from earlier frames and preserves the latest view in full.</p>
+        <a class="button" href="#examples"><span class="play-symbol" aria-hidden="true"></span>Explore examples</a>
+      </div>
+    </section>
+
+    <section class="wrap method" id="method" aria-label="Method">
+      <figure class="teaser">
+        <a class="figure-link" href="assets/streamteller-teaser.png" aria-label="View the full-resolution method figure">
+          <img src="assets/streamteller-teaser.png" width="2230" height="804" fetchpriority="high" alt="A robot picks up a block. Seven time points align the source frames, V-JEPA prediction errors, and the patches StreamTeller retains.">
+        </a>
+        <figcaption><span><strong>Pick-and-place.</strong> This clip retains an average of 14% of older tokens, 39% of recent tokens, and 100% at the tail.</span><a href="assets/streamteller-teaser.png">Full-size figure</a></figcaption>
+      </figure>
+      <div class="steps">
+        <div><h2>Predict the next pair</h2><p>V-JEPA uses earlier frames to predict a feature vector for each patch in the newest pair of frames.</p></div>
+        <div><h2>Score each patch</h2><p>The difference between predicted and observed features gives each patch a score on a grid aligned with Qwen’s visual tokens.</p></div>
+        <div><h2>Keep visual evidence</h2><p>An online threshold selects high-error patches. Recent history gets a larger budget, and the final frames stay intact for answering questions.</p></div>
+      </div>
+    </section>
+
+    <section class="gallery-section" id="examples" aria-labelledby="gallery-heading">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 id="gallery-heading">What gets kept?</h2>
+          <p>Compare the two lower panels. At each moment, StreamTeller and FluxMem keep exactly the same number of tokens. Bright patches are retained.</p>
+        </div>
+        <div class="gallery">
+          <figure class="player">
+            <video id="clip" src="assets/cases/stack.mp4" poster="assets/cases/stack-poster.webp" aria-label="Stacking blocks. Original, native StreamTeller, budget-matched StreamTeller, and FluxMem." controls playsinline muted loop preload="none"></video>
+            <figcaption aria-live="polite"><strong id="clip-title">Stacking blocks</strong><span id="clip-note">Follow the gripper where it meets the red block.</span></figcaption>
+          </figure>
+          <div class="picker">
+            <h3>Action clips</h3>
+            <div class="choices" aria-label="Choose an action clip">
+              <a class="choice" href="assets/cases/stack.mp4" data-poster="assets/cases/stack-poster.webp" data-note="Follow the gripper where it meets the red block." data-source="https://huggingface.co/datasets/lerobot/svla_so100_stacking/blob/cbcdfe50e16ce6187feff9b0ecaa35a28a821201/videos/chunk-000/observation.images.top/episode_000000.mp4" aria-current="true">
+                <img src="assets/cases/stack-thumb.webp" alt="" width="56" height="46" loading="lazy"><span>Stacking blocks</span>
+              </a>
+              <a class="choice" href="assets/cases/wave.mp4" data-poster="assets/cases/wave-poster.webp" data-note="Look for the outline of the moving arms in the lower two panels." data-source="https://huggingface.co/datasets/dronefreak/KTH-Actions/blob/50f9efe0ddd37ccdb1b36add335e2072a7b06334/data/test/person02_handwaving_d1.mp4">
+                <img src="assets/cases/wave-thumb.webp" alt="" width="56" height="46" loading="lazy"><span>Waving both arms</span>
+              </a>
+              <a class="choice" href="assets/cases/coffee.mp4" data-poster="assets/cases/coffee-poster.webp" data-note="Track the capsule as the gripper moves it into place." data-source="https://huggingface.co/datasets/lerobot/aloha_static_coffee/blob/7da22eb685a613a28bcc58aa0bf7d1094578234a/videos/chunk-000/observation.images.cam_high/episode_000000.mp4">
+                <img src="assets/cases/coffee-thumb.webp" alt="" width="56" height="46" loading="lazy"><span>Loading a capsule</span>
+              </a>
+              <a class="choice" href="assets/cases/archery.mp4" data-poster="assets/cases/archery-poster.webp" data-note="Follow the bow and the archer’s arms as they rise." data-source="https://dl.fbaipublicfiles.com/pytorchvideo/projects/archery.mp4">
+                <img src="assets/cases/archery-thumb.webp" alt="" width="56" height="46" loading="lazy"><span>Raising a bow</span>
+              </a>
+              <a class="choice" href="assets/cases/candy.mp4" data-poster="assets/cases/candy-poster.webp" data-note="Watch the patches around the wrapper as the grippers pull." data-source="https://huggingface.co/datasets/lerobot/aloha_static_candy/blob/7a19ab84a6b7f376d699c7f12c28535725fd0593/videos/chunk-000/observation.images.cam_high/episode_000000.mp4">
+                <img src="assets/cases/candy-thumb.webp" alt="" width="56" height="46" loading="lazy"><span>Unwrapping candy</span>
+              </a>
+              <a class="choice" href="assets/cases/dough.mp4" data-poster="assets/cases/dough-poster.webp" data-note="Follow the contact between the hands and the dough." data-source="https://huggingface.co/datasets/hf-internal-testing/fixtures_videos/blob/e975b1ee56569c79c512e86560b8dab6812d6739/Cooking_cake.mp4">
+                <img src="assets/cases/dough-thumb.webp" alt="" width="56" height="46" loading="lazy"><span>Kneading dough</span>
+              </a>
+              <a class="choice" href="assets/cases/tennis.mp4" data-poster="assets/cases/tennis-poster.webp" data-note="Compare the selected regions through the racket swing." data-source="https://huggingface.co/datasets/hf-internal-testing/fixtures_videos/blob/e975b1ee56569c79c512e86560b8dab6812d6739/tennis.mp4">
+                <img src="assets/cases/tennis-thumb.webp" alt="" width="56" height="46" loading="lazy"><span>Tennis return</span>
+              </a>
+              <a class="choice" href="assets/cases/paper.mp4" data-poster="assets/cases/paper-poster.webp" data-note="Watch where the grippers meet the moving paper." data-source="https://huggingface.co/datasets/lerobot/aloha_static_towel/blob/4eaa143593ad1547ec9a80b1d980d705b5315afe/videos/chunk-000/observation.images.cam_high/episode_000000.mp4">
+                <img src="assets/cases/paper-thumb.webp" alt="" width="56" height="46" loading="lazy"><span>Pulling a towel</span>
+              </a>
+            </div>
+            <p class="panel-key">The upper row shows the source video and StreamTeller’s native selection. The lower row matches StreamTeller’s budget to FluxMem’s.</p>
+            <a class="source" id="clip-source" href="https://huggingface.co/datasets/lerobot/svla_so100_stacking/blob/cbcdfe50e16ce6187feff9b0ecaa35a28a821201/videos/chunk-000/observation.images.top/episode_000000.mp4">Source clip</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap results" id="results" aria-labelledby="results-heading">
+      <div class="results-copy">
+        <h2 id="results-heading">OVO-Bench results</h2>
+        <p>StreamTeller with Qwen3.5 reaches 71.79% on real-time perception and 63.50% overall. SimpleStream leads overall at 66.43%.</p>
+        <a class="text-link" href="assets/ovo-bench.png">Full task breakdown</a>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>OVO-Bench accuracy (%)</caption>
+          <thead><tr><th scope="col">Method</th><th scope="col">Real-time</th><th scope="col">Backward</th><th scope="col">Overall</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">FluxMem</th><td>67.95</td><td>67.94</td><td>61.05</td></tr>
+            <tr><th scope="row">HERMES</th><td>66.10</td><td>66.10</td><td>59.97</td></tr>
+            <tr><th scope="row">SimpleStream</th><td>74.66</td><td>49.97</td><td>66.43</td></tr>
+            <tr class="ours"><th scope="row">StreamTeller <small>Qwen3.5</small></th><td>71.79</td><td>46.94</td><td>63.50</td></tr>
+            <tr class="ours"><th scope="row">StreamTeller <small>Qwen3-VL</small></th><td>70.23</td><td>45.94</td><td>62.13</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer"><a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>StreamTeller</a><a href="#top">Back to top</a></footer>
+</body>
+</html>
